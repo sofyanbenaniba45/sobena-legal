@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" id="htmlRoot">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -42,6 +42,10 @@
     border-bottom: 1px solid var(--border);
     padding-bottom: 28px;
     margin-bottom: 40px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
   }
   .eyebrow {
     font-size: 12px;
@@ -60,6 +64,27 @@
   .meta {
     color: var(--sub);
     font-size: 14px;
+  }
+  .lang-switch {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .lang-btn {
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1.5px solid var(--border);
+    background: var(--bg-alt);
+    color: var(--sub);
+    cursor: pointer;
+  }
+  .lang-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
   }
   h2 {
     font-family: Georgia, "Iowan Old Style", ui-serif, serif;
@@ -122,32 +147,56 @@
     color: var(--sub);
     font-size: 13px;
   }
+  body:not([data-lang="en"]) .lang-en { display: none; }
+  body[data-lang="en"] .lang-fr { display: none; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <div class="eyebrow">SOBENA — Application de coaching sportif</div>
-    <h1>Politique de confidentialité</h1>
-    <div class="meta">Dernière mise à jour : 25 juillet 2026</div>
+    <div>
+      <div class="eyebrow lang-fr">SOBENA — Application de coaching sportif</div>
+      <div class="eyebrow lang-en">SOBENA — Sports coaching application</div>
+      <h1 class="lang-fr">Politique de confidentialité</h1>
+      <h1 class="lang-en">Privacy Policy</h1>
+      <div class="meta lang-fr">Dernière mise à jour : 25 juillet 2026</div>
+      <div class="meta lang-en">Last updated: July 25, 2026</div>
+    </div>
+    <div class="lang-switch">
+      <button type="button" class="lang-btn" data-lang="fr">FR</button>
+      <button type="button" class="lang-btn" data-lang="en">EN</button>
+    </div>
   </header>
 
-  <p>
+  <p class="lang-fr">
     Cette politique explique quelles données SOBENA collecte, pourquoi, comment elles sont
     protégées, et quels sont vos droits. SOBENA est une application de coaching sportif qui
     met en relation un coach et ses élèves : le coach construit des programmes d'entraînement,
     l'élève les reçoit et renseigne ses résultats.
   </p>
+  <p class="lang-en">
+    This policy explains what data SOBENA collects, why, how it is protected, and what your
+    rights are. SOBENA is a sports coaching application that connects a coach with their
+    athletes: the coach builds training programs, the athlete receives them and logs their
+    results.
+  </p>
 
-  <h2><span class="num">1.</span>Qui est responsable de vos données</h2>
-  <p>
+  <h2 class="lang-fr"><span class="num">1.</span>Qui est responsable de vos données</h2>
+  <h2 class="lang-en"><span class="num">1.</span>Who is responsible for your data</h2>
+  <p class="lang-fr">
     L'éditeur de l'application est <strong>Sofyan Benaniba</strong>, développeur indépendant,
     contact : <strong>contact@sobena.app</strong>.
   </p>
+  <p class="lang-en">
+    The app publisher is <strong>Sofyan Benaniba</strong>, independent developer,
+    contact: <strong>contact@sobena.app</strong>.
+  </p>
 
-  <h2><span class="num">2.</span>Données collectées</h2>
-  <p>Selon votre usage de l'application (coach ou élève), les données suivantes sont traitées :</p>
-  <div class="twrap">
+  <h2 class="lang-fr"><span class="num">2.</span>Données collectées</h2>
+  <h2 class="lang-en"><span class="num">2.</span>Data collected</h2>
+  <p class="lang-fr">Selon votre usage de l'application (coach ou élève), les données suivantes sont traitées :</p>
+  <p class="lang-en">Depending on how you use the application (coach or athlete), the following data is processed:</p>
+  <div class="twrap lang-fr">
   <table>
     <tr><th>Catégorie</th><th>Détail</th><th>Pourquoi</th></tr>
     <tr><td>Compte</td><td>Email, mot de passe (chiffré), nom affiché, rôle</td><td>Créer et sécuriser votre compte</td></tr>
@@ -158,9 +207,21 @@
     <tr><td>Caméra</td><td>Flux caméra utilisé le temps de scanner un QR code d'invitation</td><td>Lier un élève à son coach</td></tr>
   </table>
   </div>
+  <div class="twrap lang-en">
+  <table>
+    <tr><th>Category</th><th>Detail</th><th>Why</th></tr>
+    <tr><td>Account</td><td>Email, password (encrypted), display name, role</td><td>Create and secure your account</td></tr>
+    <tr><td>Google sign-in</td><td>Email and name associated with your Google account, if you choose "Continue with Google"</td><td>Simplified authentication</td></tr>
+    <tr><td>Coaching data</td><td>Athlete names, personal records, pace zones, training programs and sessions, coach notes</td><td>Allow the coach to build and track programs</td></tr>
+    <tr><td>Training results</td><td>Session status, weights/reps completed, comments, pain reports</td><td>Allow the coach to adjust the program</td></tr>
+    <tr><td>Daily steps</td><td>Step count read from Apple Health / Health Connect</td><td>Displayed in the app only</td></tr>
+    <tr><td>Camera</td><td>Camera feed used only while scanning an invitation QR code</td><td>Link an athlete to their coach</td></tr>
+  </table>
+  </div>
 
-  <h2><span class="num">3.</span>Vos données de santé restent sur votre appareil</h2>
-  <div class="card">
+  <h2 class="lang-fr"><span class="num">3.</span>Vos données de santé restent sur votre appareil</h2>
+  <h2 class="lang-en"><span class="num">3.</span>Your health data stays on your device</h2>
+  <div class="card lang-fr">
     <p style="margin:0">
       SOBENA lit votre nombre de pas quotidien via Apple Santé (iOS) ou Health Connect (Android),
       en lecture seule. <strong>Cette donnée est affichée localement dans l'application et n'est
@@ -168,57 +229,136 @@
       accès à tout moment depuis les réglages santé de votre téléphone.
     </p>
   </div>
+  <div class="card lang-en">
+    <p style="margin:0">
+      SOBENA reads your daily step count via Apple Health (iOS) or Health Connect (Android),
+      read-only. <strong>This data is displayed locally in the app and is never sent to our
+      servers or shared with any third party.</strong> You can revoke this access at any time
+      from your phone's health settings.
+    </p>
+  </div>
 
-  <h2><span class="num">4.</span>La caméra n'enregistre rien</h2>
-  <p>
+  <h2 class="lang-fr"><span class="num">4.</span>La caméra n'enregistre rien</h2>
+  <h2 class="lang-en"><span class="num">4.</span>The camera doesn't record anything</h2>
+  <p class="lang-fr">
     L'accès à l'appareil photo sert uniquement à scanner un QR code d'invitation pour lier un
     compte élève à son coach. Aucune photo ni vidéo n'est enregistrée, stockée ou transmise.
   </p>
+  <p class="lang-en">
+    Camera access is used only to scan an invitation QR code to link an athlete account to
+    their coach. No photo or video is recorded, stored, or transmitted.
+  </p>
 
-  <h2><span class="num">5.</span>Où vos données sont hébergées</h2>
-  <p>
+  <h2 class="lang-fr"><span class="num">5.</span>Où vos données sont hébergées</h2>
+  <h2 class="lang-en"><span class="num">5.</span>Where your data is hosted</h2>
+  <p class="lang-fr">
     Les données de compte et de coaching sont hébergées chez <strong>Supabase</strong>, un
     hébergeur tiers spécialisé, avec un accès restreint : un coach ne voit que ses propres
     élèves, un élève ne voit que les programmes que son coach lui a explicitement envoyés
     (contrôle d'accès appliqué au niveau de la base de données).
   </p>
+  <p class="lang-en">
+    Account and coaching data is hosted with <strong>Supabase</strong>, a specialized
+    third-party host, with restricted access: a coach only sees their own athletes, an athlete
+    only sees the programs their coach has explicitly sent them (access control enforced at
+    the database level).
+  </p>
 
-  <h2><span class="num">6.</span>Ce que SOBENA ne fait pas</h2>
-  <ul>
+  <h2 class="lang-fr"><span class="num">6.</span>Ce que SOBENA ne fait pas</h2>
+  <h2 class="lang-en"><span class="num">6.</span>What SOBENA doesn't do</h2>
+  <ul class="lang-fr">
     <li>Pas de publicité, ni de réseau publicitaire tiers</li>
     <li>Pas de revente ni de partage de vos données à des fins commerciales</li>
     <li>Pas de suivi analytique ni de traceur publicitaire intégré</li>
   </ul>
+  <ul class="lang-en">
+    <li>No advertising, no third-party ad network</li>
+    <li>No selling or sharing your data for commercial purposes</li>
+    <li>No analytics tracking or built-in advertising tracker</li>
+  </ul>
 
-  <h2><span class="num">7.</span>Combien de temps vos données sont conservées</h2>
-  <p>
+  <h2 class="lang-fr"><span class="num">7.</span>Combien de temps vos données sont conservées</h2>
+  <h2 class="lang-en"><span class="num">7.</span>How long your data is kept</h2>
+  <p class="lang-fr">
     Vos données sont conservées tant que votre compte est actif. Vous pouvez demander la
     suppression complète de votre compte et des données associées à tout moment (voir contact
     ci-dessous) ; la suppression est effectuée sous 30 jours.
   </p>
+  <p class="lang-en">
+    Your data is kept for as long as your account is active. You can request full deletion of
+    your account and associated data at any time (see contact below); deletion is completed
+    within 30 days.
+  </p>
 
-  <h2><span class="num">8.</span>Vos droits</h2>
-  <p>
+  <h2 class="lang-fr"><span class="num">8.</span>Vos droits</h2>
+  <h2 class="lang-en"><span class="num">8.</span>Your rights</h2>
+  <p class="lang-fr">
     Conformément au RGPD, vous disposez d'un droit d'accès, de rectification, d'effacement et
     de portabilité de vos données. Pour l'exercer, écrivez à l'adresse ci-dessous en précisant
     votre demande.
   </p>
+  <p class="lang-en">
+    Under GDPR, you have the right to access, rectify, erase, and port your data. To exercise
+    these rights, write to the address below specifying your request.
+  </p>
 
-  <h2><span class="num">9.</span>Modifications de cette politique</h2>
-  <p>
+  <h2 class="lang-fr"><span class="num">9.</span>Modifications de cette politique</h2>
+  <h2 class="lang-en"><span class="num">9.</span>Changes to this policy</h2>
+  <p class="lang-fr">
     Cette politique peut évoluer avec l'application. La date de dernière mise à jour en haut de
     page reflète la version en vigueur.
   </p>
+  <p class="lang-en">
+    This policy may evolve along with the app. The last-updated date at the top of the page
+    reflects the version in effect.
+  </p>
 
   <div class="contact">
-    <div class="eyebrow" style="margin-bottom:8px">Contact</div>
-    <p style="margin:0">
+    <div class="eyebrow lang-fr" style="margin-bottom:8px">Contact</div>
+    <div class="eyebrow lang-en" style="margin-bottom:8px">Contact</div>
+    <p class="lang-fr" style="margin:0">
       Pour toute question ou demande relative à vos données :
+      <a href="mailto:contact@sobena.app">contact@sobena.app</a>
+    </p>
+    <p class="lang-en" style="margin:0">
+      For any question or request regarding your data:
       <a href="mailto:contact@sobena.app">contact@sobena.app</a>
     </p>
   </div>
 
-  <footer>SOBENA — Politique de confidentialité</footer>
+  <footer class="lang-fr">SOBENA — Politique de confidentialité</footer>
+  <footer class="lang-en">SOBENA — Privacy Policy</footer>
 </div>
+<script>
+  (function () {
+    var STORAGE_KEY = 'sobena-legal-lang';
+    var body = document.body;
+    var html = document.getElementById('htmlRoot');
+    var buttons = document.querySelectorAll('.lang-btn');
+
+    function apply(lang) {
+      body.setAttribute('data-lang', lang);
+      html.setAttribute('lang', lang);
+      buttons.forEach(function (btn) {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+    }
+
+    function detect() {
+      var saved = localStorage.getItem(STORAGE_KEY);
+      if (saved === 'fr' || saved === 'en') return saved;
+      return (navigator.language || '').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en';
+    }
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        localStorage.setItem(STORAGE_KEY, btn.dataset.lang);
+        apply(btn.dataset.lang);
+      });
+    });
+
+    apply(detect());
+  })();
+</script>
 </body>
 </html>
